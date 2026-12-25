@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Snap-Globus">
+  <meta name="theme-color" content="#04050c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Snap-Globus</title>
+</head>
+<body>
+  <div id="globe"></div>
+
+  <header id="topbar">
+    <select id="yearFilter" aria-label="Jahr"></select>
+    <div id="count"></div>
+    <button id="menuBtn" class="icon-btn" aria-label="Menü">☰</button>
+  </header>
+
+  <!-- Startbildschirm, wenn noch keine Daten da sind -->
+  <div id="welcome" class="card center" hidden>
+    <h1>🌍 Snap-Globus</h1>
+    <p>Deine Snapchat-Erinnerungen auf einer Weltkugel.<br>Alles bleibt nur auf diesem Gerät.</p>
+    <button class="primary" data-action="import">Importdatei öffnen</button>
+    <button data-action="demo">Mit Demo-Daten ausprobieren</button>
+    <p id="installHint" class="hint" hidden>
+      Tipp: Öffne die App erst über <b>Teilen → Zum Home-Bildschirm</b> und importiere dort.
+      Safari und die Home-Bildschirm-App haben getrennte Speicher.
+    </p>
+  </div>
+
+  <!-- Menü -->
+  <div id="menu" class="sheet-backdrop" hidden>
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h2>Snap-Globus</h2>
+      <p id="stats" class="hint"></p>
+      <button class="primary" data-action="import">📥 Importdatei(en) öffnen</button>
+      <button data-action="noLocation" id="noLocBtn">📍 Erinnerungen ohne Ort</button>
+      <button data-action="demo" id="demoBtn">✨ Demo-Daten laden</button>
+      <button data-action="removeDemo" id="removeDemoBtn" hidden>🧹 Demo-Daten entfernen</button>
+      <button data-action="clear" class="danger">🗑️ Alle Daten löschen</button>
+      <p class="hint">Deine Fotos und Videos werden nur in diesem Gerät gespeichert und nirgendwohin hochgeladen.
+        Wenn du die App vom Home-Bildschirm löschst, sind auch die Daten weg – bewahre die Importdatei(en) also auf.</p>
+      <button data-action="closeMenu">Schließen</button>
+    </div>
+  </div>
+
+  <!-- Galerie einer Gruppe -->
+  <div id="gallery" class="overlay" hidden>
+    <div class="overlay-head">
+      <div>
+        <div id="galleryTitle" class="title"></div>
+        <div id="gallerySub" class="sub"></div>
+      </div>
+      <button id="zoomBtn" class="pill" hidden>🔍 Heranzoomen</button>
+      <button class="icon-btn" data-action="closeGallery" aria-label="Schließen">✕</button>
+    </div>
+    <div id="galleryBody" class="gallery-body"></div>
+  </div>
+
+  <!-- Einzelansicht -->
+  <div id="viewer" class="overlay viewer" hidden>
+    <div id="stage" class="stage"></div>
+    <div class="viewer-head">
+      <div>
+        <div id="viewerDate" class="title"></div>
+        <div id="viewerSub" class="sub"></div>
+      </div>
+      <button id="shareBtn" class="icon-btn" aria-label="Teilen / Sichern" hidden>⤴︎</button>
+      <button class="icon-btn" data-action="closeViewer" aria-label="Schließen">✕</button>
+    </div>
+    <button id="prevBtn" class="nav prev" aria-label="Vorheriges">‹</button>
+    <button id="nextBtn" class="nav next" aria-label="Nächstes">›</button>
+  </div>
+
+  <!-- Fortschritt beim Import -->
+  <div id="progress" class="sheet-backdrop" hidden>
+    <div class="card center">
+      <h2 id="progressTitle">Import läuft …</h2>
+      <div class="bar"><div id="progressBar"></div></div>
+      <p id="progressText" class="hint"></p>
+      <p class="hint">Bitte die App geöffnet lassen.</p>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" multiple hidden>
+
+  <script src="vendor/globe.gl.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
